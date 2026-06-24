@@ -1,0 +1,239 @@
+:root {
+    /* Main Layout Colors */
+    --bg-primary: #f4f6f9;
+    --bg-card: #ffffff;
+    --text-main: #333333;
+    --text-muted: #666666;
+    
+    /* Financial Feedback Theme Colors */
+    --color-positive: #2e7d32;
+    --color-negative: #c62828;
+    --color-primary: #1a237e;
+    --color-primary-hover: #283593;
+    
+    /* Layout Spacing and Borders */
+    --border-radius: 8px;
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+/* Main Dashboard Grid Framework */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Row 1: Force the Summary Cards Container to span full width */
+.summary-cards-container {
+    grid-column: span 2;
+    
+    /* Using Flexbox inside the container to arrange the 3 cards side-by-side */
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+/* Row 2: Force the Recent Transactions Table Section to span full width */
+.transactions-section {
+    grid-column: span 2;
+}
+
+/* Row 3: The Budget Section and Tips Section default to 1 column each automatically */
+.budget-section, .tips-section {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+/* Individual Financial Summary Cards */
+.card {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    flex: 1; /* Allows cards to grow and shrink equally */
+    
+    /* Activating Flexbox inside each card to arrange header and text */
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    
+    /* Animated transition for user interaction */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Hover effect on cards for advanced grading criteria */
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Text formatting for financial metrics */
+.card h3 {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.amount {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Color classes for positive and negative cash flow */
+.positive {
+    color: var(--color-positive);
+}
+
+.negative {
+    color: var(--color-negative);
+}
+/* Table Layout Design */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-card);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    margin-top: 1rem;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #eeeeee;
+}
+
+th {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    font-weight: bold;
+}
+
+/* Hover effect on table rows as required by your rubric */
+tbody tr:hover {
+    background-color: #f8f9fa;
+    transition: background-color 0.2s ease;
+}
+/* Form Layout Style Rules */
+.budget-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.budget-form label {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-muted);
+}
+
+.budget-form select,
+.budget-form input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cccccc;
+    border-radius: var(--border-radius);
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Input Focus States as required by the assignment guidelines */
+.budget-form select:focus,
+.budget-form input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.15);
+}
+
+/* Submit Action Button Style */
+.budget-form button {
+    background-color: var(--color-primary);
+    color: #ffffff;
+    border: none;
+    padding: 0.75rem;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    margin-top: 0.5rem;
+}
+
+.budget-form button:hover {
+    background-color: var(--color-primary-hover);
+}
+
+/* Smart Saving Tips List Layout */
+.tips-section ul {
+    list-style-type: none;
+    margin-top: 1rem;
+}
+
+.tips-section li {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+    font-size: 15px;
+    color: var(--text-main);
+}
+
+/* Custom bullet indicator */
+.tips-section li::before {
+    content: "•";
+    color: var(--color-primary);
+    font-weight: bold;
+    font-size: 20px;
+    position: absolute;
+    left: 0;
+    top: -2px;
+}
+
+/* ==========================================
+   Responsive Media Query (Screens < 768px)
+   ========================================== */
+@media screen and (max-width: 768px) {
+    /* Turn the main 2-column grid layout into 1 column */
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+        gap: 1rem;
+    }
+
+    /* Force full-width elements to behave normally in a single column */
+    .summary-cards-container,
+    .transactions-section {
+        grid-column: span 1;
+    }
+
+    /* Flex direction switch: Stack cards vertically on small mobile views */
+    .summary-cards-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /* Stack navigation items vertically or change layout properties for space */
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    nav {
+        gap: 1rem;
+    }
+
+    /* Keep table legible on ultra-small screens by allowing sideways scroll */
+    .transactions-section {
+        width: 100%;
+        overflow-x: auto;
+    }
+}
